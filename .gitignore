@@ -1,0 +1,16 @@
+# Ignore everything by default
+*
+
+# Keep .gitignore itself
+!.gitignore
+
+# Keep only project_requirements.txt, report.pdf, and src/
+!project_requirements.txt
+!report.pdf
+!src/
+!src/**
+
+# Exclude Python cache and bytecode inside src/
+__pycache__/
+*.py[cod]
+*$py.class

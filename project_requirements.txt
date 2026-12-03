@@ -1,0 +1,90 @@
+================================================================================
+PROJECT REQUIREMENTS: DATASET, PRETRAINED MODEL & DEPENDENCIES
+Auditing Explainability Methods for Medical Image Classification
+================================================================================
+
+Note: To keep the GitHub repository lightweight, the large medical imaging
+dataset (~1.2 GB+) and pretrained model checkpoint (~94 MB) are excluded.
+Please download them from the official sources below and place them in the
+exact directory structure expected by the scripts in `src/`.
+
+--------------------------------------------------------------------------------
+1. DATASET (Required)
+--------------------------------------------------------------------------------
+Name    : Chest X-Ray Images (Pneumonia) — Kermany et al. (2018)
+Size    : 5,856 pediatric chest X-ray JPEG images (624 images in test split)
+Source  : Kaggle (Paul Mooney mirror of the Kermany et al. cohort)
+URL     : https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia
+Alt URL : https://www.kaggle.com/datasets/mdsajjadullah/chest-x-ray-pneumonia-classification
+
+Where to Place:
+Download and extract the dataset so that `train/`, `val/`, and `test/` sit
+directly inside `data/chest_xray/` at the project root:
+
+  Project_II/
+  └── data/
+      └── chest_xray/
+          ├── train/
+          │   ├── NORMAL/
+          │   └── PNEUMONIA/
+          ├── val/
+          │   ├── NORMAL/
+          │   └── PNEUMONIA/
+          └── test/
+              ├── NORMAL/      (*.jpeg)
+              └── PNEUMONIA/   (*.jpeg)
+
+Note: Some Kaggle zip extractions create a nested `chest_xray/chest_xray/`
+folder. Ensure `data/chest_xray/test/NORMAL/` and `data/chest_xray/test/PNEUMONIA/`
+exist directly at the paths shown above, as all scripts in `src/` point to
+`data/chest_xray/test/`.
+
+--------------------------------------------------------------------------------
+2. PRETRAINED MODEL CHECKPOINT (Required)
+--------------------------------------------------------------------------------
+File    : best_ResNet-50_.pth
+Arch    : Fine-tuned ResNet-50 (binary classification: NORMAL vs. PNEUMONIA)
+Author  : Md. Sajjad Ullah
+Source  : Hugging Face Model Hub
+URL     : https://huggingface.co/mdsajjadullah/chest-xray-pneumonia-resnet50
+
+Where to Place:
+Download `best_ResNet-50_.pth` from the Hugging Face repository above and place
+it inside the `model/` directory at the project root:
+
+  Project_II/
+  └── model/
+      └── best_ResNet-50_.pth
+
+--------------------------------------------------------------------------------
+3. PYTHON ENVIRONMENT & PACKAGES
+--------------------------------------------------------------------------------
+Tested with Python 3.13. Install the required packages via pip:
+
+  pip install torch torchvision numpy pandas scipy matplotlib pillow opencv-python scikit-image grad-cam captum lime
+
+Core package list:
+- torch
+- torchvision
+- numpy
+- pandas
+- scipy
+- matplotlib
+- pillow
+- opencv-python
+- scikit-image
+- grad-cam (imports as `pytorch_grad_cam`)
+- captum
+- lime
+
+--------------------------------------------------------------------------------
+4. RUNNING THE AUDIT SCRIPTS
+--------------------------------------------------------------------------------
+Run all scripts from the repository root (`Project_II/`) after placing `data/`
+and `model/best_ResNet-50_.pth`:
+
+  python src/xai_methods.py
+  python src/evaluation.py
+  python src/robustness.py
+  python src/clinical_and_failure_audit.py
+  python src/full_report_batch.py
